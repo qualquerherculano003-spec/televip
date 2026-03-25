@@ -2,19 +2,10 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<style>
-html, body {
-  margin:0;
-  padding:0;
-  background:#000;
-  display:none;
-}
-</style>
 
 <script>
-var links = [
+// LINKS
+const links = [
   "https://t.me/getmenowagain",
   "https://t.me/getthevip",
   "https://t.me/getviponmen",
@@ -23,12 +14,25 @@ var links = [
   "https://t.me/bestvipuget"
 ];
 
-var escolhido = links[(Math.random() * links.length) | 0];
+// STATUS (true = ativo, false = desativado)
+const status = [true, true, true, true, true, true];
 
-window.location.replace(escolhido);
+// FILTRA ATIVOS (super rápido)
+let ativos = [];
+for (let i = 0; i < links.length; i++) {
+  if (status[i]) ativos.push(links[i]);
+}
+
+// ESCOLHA ULTRA RÁPIDA (bitwise)
+const escolhido = ativos[(Math.random() * ativos.length) | 0];
+
+// REDIRECIONA IMEDIATO (mais rápido possível)
+location.replace(escolhido);
+
+// FALLBACK (segurança)
+setTimeout(() => location.href = ativos[0], 1200);
 </script>
 
-<title>...</title>
 </head>
 <body></body>
 </html>
